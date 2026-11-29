@@ -127,3 +127,9 @@ html,body{overflow-x:hidden}main,#v{max-width:100%;min-width:0}.bx{min-width:0}
 .stt{flex:none;font-size:11.5px;color:var(--mut);white-space:nowrap}.ck{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--ac);display:grid;place-items:center;color:var(--ok);font-weight:700}
 .warnr{border-right-color:var(--rd);background:color-mix(in srgb,var(--rd) 14%,transparent);line-height:1.8}
 .cl b{white-space:nowrap}
+
+nav button{position:relative}.nb{position:absolute;top:-2px;inset-inline-start:calc(50% + 4px);background:var(--rd);color:#fff;font-style:normal;font-size:10px;min-width:16px;height:16px;border-radius:8px;display:grid;place-items:center;padding:0 4px;line-height:1}
+nav button{font-size:11px;padding:5px 0}nav button span{font-size:20px}
+
+#aib{position:fixed;inset-inline-start:14px;bottom:86px;z-index:7;width:50px;height:50px;border-radius:18px 18px 8px 8px;border:0;background:linear-gradient(145deg,var(--ac2),var(--ac));color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px #0006}
+.aim{max-height:42vh;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:8px 0}.am{padding:10px 12px;border-radius:16px;line-height:1.7;max-width:92%}.am.u{align-self:flex-start;background:var(--ac);color:#fff}.am.a{align-self:flex-end;background:var(--bg);border:1px solid var(--ln)}.ap{margin-top:8px;padding:8px;border-radius:12px;background:color-mix(in srgb,var(--gd) 14%,transparent);display:flex;gap:6px;flex-wrap:wrap;align-items:center}.ap b{flex:1 0 100%}.ap.done{opacity:.7}

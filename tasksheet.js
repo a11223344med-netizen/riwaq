@@ -3,11 +3,11 @@ Object.assign(A,{
 open(id){const t=T(id);if(!t)return;const miss=t.req.filter(k=>!t.steps[k]),late=t.st=='open'&&t.d!=null&&t.d<off(),dn=t.st=='done';
 M(`<div class='sh'><div class='row' style='align-items:center'>${chip(t)}<span class='m' style='flex:3'>${t.type} · ${t.est} د · ${t.d!=null?dateOf(t.d):'بلا موعد'}</span>${late?`<span class='bd late'>متأخرة</span>`:''}${dn?`<span class='bd okc'>مكتملة</span>`:''}</div><h2 style='margin:8px 0'>${E(t.n)}</h2>
 <div class='stp'>${Object.keys(SP).map(k=>`<button class='sp ${t.steps[k]?'on':''}' data-id='${id}' data-k='${k}' onclick='A.step2(this)'><i>${t.steps[k]?'✓':''}</i><span>${SP[k]}</span><small>${t.req.includes(k)?'مطلوبة':'اختيارية'}</small></button>`).join('')}</div>
-<textarea class='nt' rows='2' placeholder='ملاحظات…' onchange='A.note("${id}",this.value)'>${E(t.notes)}</textarea>
+${typeof extraSheet=='function'?extraSheet(t):''}<textarea class='nt' rows='2' placeholder='ملاحظات…' onchange='A.note("${id}",this.value)'>${E(t.notes)}</textarea>
 <button class='b big' ${miss.length&&!dn?'disabled':''} onclick='A.done("${id}")'>${dn?'إعادة فتح المهمة':'إكمال المهمة'}</button>
 ${miss.length&&!dn?`<div class='why'>لم تكتمل الخطوات المطلوبة: ${miss.map(k=>SP[k]).join('، ')} · <a onclick='A.force("${id}")'>إغلاق يدوي</a></div>`:''}
 <div class='act'><button class='b g' onclick='A.focusOn("${id}")'>ابدأ تركيز</button>${dn?'':`<button class='b g' onclick='A.rmTask("${id}")'>ذكّرني</button>`}${dn?'':`<button class='b g' onclick='A.pp("${id}")'>نقل لبكرة</button><button class='b g' onclick='A.rs("${id}")'>إعادة جدولة</button>`}<button class='b g' onclick='A.edit("${id}")'>تعديل</button></div>
-<details><summary>سجل التغييرات (${t.hist.length})</summary>${t.hist.slice().reverse().map(h=>`<div class='lg2'><b>${new Date(h.t).toLocaleDateString('ar')}</b> ${new Date(h.t).toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'})}<br>${E(h.m)}</div>`).join('')}</details>
+<details><summary>سجل التغييرات (${t.hist.length})</summary>${t.hist.slice().reverse().map(h=>`<div class='lg2'><b>${new Date(h.t).toLocaleDateString(LC())}</b> ${new Date(h.t).toLocaleTimeString(LC(),{hour:'2-digit',minute:'2-digit'})}<br>${E(h.m)}</div>`).join('')}</details>
 <div class='row' style='margin-top:12px'><button class='b g' onclick='XM()'>إغلاق</button><button class='b r' onclick='A.del("${id}")'>حذف</button></div></div>`)},
 step2(el){const id=el.dataset.id;A.step(id,el.dataset.k,!T(id).steps[el.dataset.k]);A.open(id)},
 done(id){const t=T(id);if(!t)return;if(t.st=='done'){t.st='open';delete t.doneAt;hist(t,'أُعيد فتحها');save();R();toast('أُعيد فتح المهمة');return A.open(id)}

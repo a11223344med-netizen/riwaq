@@ -22,7 +22,7 @@ function pull(row){if(!valid(row.data)){sy.msg='نسخة السحابة غير �
 try{localStorage.setItem('riwaq27_backup',JSON.stringify(st));if(!localStorage.getItem('riwaq27_precloud'))localStorage.setItem('riwaq27_precloud',JSON.stringify(st))}catch(e){}
 const k={cloud:st.cloud,tm:st.tm};st=Object.assign(def(),row.data);st.cloud=k.cloud;st.tm=k.tm;const c=cl();c.rev=row.revision;c.uid=au.uid;c.dirty=false;c.last=Date.now();c.syncing=1;save();c.syncing=0;R();sy.msg='نُزّلت نسخة السحابة. حُفظت نسخة من بيانات هذا الجهاز قبل ذلك.';return true}
 async function conflict(row,t){const n=a=>(a&&a.tasks?a.tasks.length:0);
-if(await dlg('بيانات هذا الجهاز ('+st.tasks.length+' مهمة) تختلف عن نسخة السحابة ('+n(row.data)+' مهمة، آخر تحديث '+new Date(row.updated_at).toLocaleString('ar')+').\nهل تستخدم نسخة السحابة؟ ستُحفظ نسخة من بيانات هذا الجهاز أولًا.',{ok:'استخدم السحابة'}))return pull(row);
+if(await dlg('بيانات هذا الجهاز ('+st.tasks.length+' مهمة) تختلف عن نسخة السحابة ('+n(row.data)+' مهمة، آخر تحديث '+new Date(row.updated_at).toLocaleString(LC())+').\nهل تستخدم نسخة السحابة؟ ستُحفظ نسخة من بيانات هذا الجهاز أولًا.',{ok:'استخدم السحابة'}))return pull(row);
 if(await dlg('هل ترفع بيانات هذا الجهاز بدل نسخة السحابة؟\nستُحفظ نسخة السحابة الحالية في سجل النسخ.',{danger:1,ok:'ارفع بيانات هذا الجهاز'}))return push(t,row,'before_overwrite');sy.msg='لم يتغيّر شيء. اخترت إلغاء المزامنة.';return false}
 async function sync(manual){if(sy.busy||!au)return;sy.busy=1;sy.msg='';R2();
 try{const t=await tok();if(!t){sy.msg='انتهت الجلسة. سجّل الدخول من جديد.';return}
