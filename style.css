@@ -167,3 +167,7 @@ body.noai #aib{display:none}
 .t:focus-visible,.pi:focus-visible,[role=button]:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px;border-radius:12px}
 /* التنبيه كان بيغطي كارت الأولوية فوق المهام: نقلناه لأعلى الشاشة وبقى لا يمنع اللمس */
 #to{top:calc(10px + env(safe-area-inset-top,0px));bottom:auto;pointer-events:none;box-shadow:0 10px 26px #0003}
+
+.fbtn{display:flex;align-items:center;justify-content:center;cursor:pointer;width:100%;margin:6px 0 2px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+#imfn{font-size:13px;opacity:.75;margin:2px 0 8px}

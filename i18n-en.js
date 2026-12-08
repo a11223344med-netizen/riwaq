@@ -96,3 +96,5 @@ Object.assign(EN,{
 });
 EP.push([/^قبل (\d+) يوم$/,'$1 days ago'],[/^يوم على آخر نسخة\. اعمل نسخة جديدة\.$/,'days since your last backup. Take a new one.']);
 I18N.ready=0;
+
+Object.assign(EN,{'اختار ملف JSON':'Choose a JSON file','لم تختار ملفًا بعد':'No file chosen yet'});
