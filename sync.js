@@ -1,3 +1,6 @@
+/* تنبيه: مشروع Supabase القديم لم يبق له وجود (النطاق raqyhwhtcipwedqgtptv.supabase.co لا يُحلّ)، فكل ما يعتمد عليه متوقف:
+   الحساب وتسجيل الدخول والمزامنة والنسخ السحابي وPush والوضع الذكي للمساعد. المفتاح CLOUD_ON في app.js هو الذي يُظهر/يخفي هذه الأشياء.
+   الكود كله باقٍ كما هو، ويشتغل من جديد بمجرد تجهيز مشروع Supabase جديد وتغيير العنوان والمفتاح هنا ثم CLOUD_ON=true. */
 const SB={url:'https://raqyhwhtcipwedqgtptv.supabase.co',key:'sb_publishable_6IH90kHvJmV133VXzNW2YA_HDYrLIOX'};
 const AK='riwaq27_auth',DEV=(()=>{try{let d=localStorage.getItem('riwaq27_dev');if(!d){d='d'+Math.random().toString(36).slice(2,10);localStorage.setItem('riwaq27_dev',d)}return d}catch(e){return'd0'}})();
 let au=null,sy={busy:0,msg:'',prov:null,otp:null},syT=null;try{au=JSON.parse(localStorage.getItem(AK)||'null')}catch(e){}
@@ -9,7 +12,7 @@ const aer=j=>AE[j&&j.error_code]||'تعذّر تنفيذ الطلب. تحقق م
 async function sb(path,o){o=o||{};const h={apikey:SB.key,'Content-Type':'application/json'};if(o.tok)h.Authorization='Bearer '+o.tok;if(o.prefer)h.Prefer=o.prefer;const r=await fetch(SB.url+path,{method:o.m||'GET',headers:h,body:o.b?JSON.stringify(o.b):undefined});let j=null;try{j=await r.json()}catch(e){}return{ok:r.ok,s:r.status,j}}
 const sess=j=>{const s=j.access_token?j:j.session;if(!s||!s.access_token)return false;const u=s.user||j.user||{};au={access:s.access_token,refresh:s.refresh_token,exp:Date.now()+(s.expires_in||3600)*1000,uid:u.id,email:u.email||u.phone||''};saveAu();return true};
 async function tok(){if(!au)return null;if(Date.now()>au.exp-60000){const r=await sb('/auth/v1/token?grant_type=refresh_token',{m:'POST',b:{refresh_token:au.refresh}});if(!r.ok||!sess(r.j)){if(r.s==400||r.s==401){au=null;saveAu()}return null}}return au.access}
-function onSave(){if(typeof pushDirty=='function')pushDirty();const c=cl();if(!c.syncing){c.dirty=true;c.ts=Date.now()}clearTimeout(syT);if(au&&st.set.cloudAuto!==0)syT=setTimeout(()=>sync(0),4000)}
+function onSave(){if(!CLOUD_ON)return;if(typeof pushDirty=='function')pushDirty();const c=cl();if(!c.syncing){c.dirty=true;c.ts=Date.now()}clearTimeout(syT);if(au&&st.set.cloudAuto!==0)syT=setTimeout(()=>sync(0),4000)}
 const isEmpty=()=>!st.tasks.length&&!st.sess.length&&!st.q.rd.length&&!st.rev.length&&!Object.values(st.lf||{}).some(a=>a.length);
 async function push(t,row,why){const c=cl(),data=strip(),ts0=c.ts;
 if(!row){try{if(!localStorage.getItem('riwaq27_precloud'))localStorage.setItem('riwaq27_precloud',JSON.stringify(st))}catch(e){}}
@@ -48,8 +51,8 @@ async sbPhone(){const ph=fv('sx_ph');if(!/^\+\d{8,15}$/.test(ph))return toast('�
 async sbVerify(){try{const r=await sb('/auth/v1/verify',{m:'POST',b:{type:'sms',phone:sy.otp,token:fv('sx_c')}});if(r.ok&&sess(r.j)){sy.otp=null;sy.msg='';R();sync(1)}else{sy.msg=aer(r.j);R2()}}catch(x){sy.msg='لا اتصال بالإنترنت.';R2()}},
 sbSync(){sync(1)},sbRetry(){loadProv(true)},sbAuto(){st.set.cloudAuto=st.set.cloudAuto===0?1:0;save();R2()},
 async sbOut(){if(!await dlg('تسجيل الخروج؟\nبياناتك على هذا الجهاز تبقى كما هي.',{ok:'خروج'}))return;try{if(au)await sb('/auth/v1/logout',{m:'POST',tok:au.access})}catch(x){}au=null;saveAu();sy.msg='';R()}});
-OTH.unshift('acct');NM.acct='الحساب والمزامنة';
-if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener('online',()=>{if(au&&cl().dirty)sync(0)});
+if(CLOUD_ON){OTH.unshift('acct');NM.acct='الحساب والمزامنة'}
+if(CLOUD_ON&&typeof window!=='undefined'&&window.addEventListener)window.addEventListener('online',()=>{if(au&&cl().dirty)sync(0)});
 (function(){if(typeof location==='undefined'||!location.hash||!location.hash.includes('access_token='))return;const p=new URLSearchParams(location.hash.slice(1));au={access:p.get('access_token'),refresh:p.get('refresh_token'),exp:Date.now()+(+p.get('expires_in')||3600)*1000};saveAu();if(p.get('type')=='recovery')sy.rec=1;history.replaceState(null,'',location.pathname+location.search);sb('/auth/v1/user',{tok:au.access}).then(r=>{if(r.ok){au.uid=r.j.id;au.email=r.j.email||r.j.phone||'';saveAu();tab='acct';R();sync(1)}})})();
-if(au)setTimeout(()=>sync(0),2000);
+if(CLOUD_ON&&au)setTimeout(()=>sync(0),2000);
 R();

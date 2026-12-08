@@ -55,3 +55,44 @@ I18N.ready=0;
 EP.push([/^جديد — لم تتم المذاكرة \((\d+)\)$/,'New — not studied yet ($1)'],[/^تقدم المواد:$/,'Subject progress:'],[/^مهام اليوم:$/,"Today's tasks:"]);
 Object.assign(EN,{'منجزة':'Done','حدّد الموعد لتظهر الأيام المتبقية والمطلوب يوميًا.':'Set the date to see the remaining days and what is required daily.'});EP.push([/^تمّت اليوم \((\d+)\)$/,'Done today ($1)']);I18N.ready=0;
 Object.assign(EN,{'حدّد الموعد':'Set the date'});I18N.ready=0;
+
+Object.assign(EN,{
+'نسختك على جهازك':'Your copy on this device',
+'نزّل ملف نسخة احتياطية (JSON)':'Download a backup file (JSON)',
+'آخر نسخة احتياطية':'Last backup',
+'النهاردة':'today',
+'لسه مفيش نسخة احتياطية. بياناتك على الجهاز ده بس، ولو مسحت بيانات المتصفح هتضيع.':'No backup yet. Your data lives on this device only; clearing browser data will erase it.',
+'عدّت':'It has been',
+'يوم على آخر نسخة. اعمل نسخة جديدة.':'days since your last backup. Take a new one.',
+'خيارات إضافية':'More options',
+'صدّر كنص':'Export as text',
+'انسخ النص':'Copy the text',
+'استرجاع النسخة التلقائية':'Restore the automatic backup',
+'الملف بينزل على تليفونك. احفظه في Drive أو أي مكان آمن. لو ضاع التليفون أو مسحت بيانات المتصفح، ترجّعه من هنا وكل حاجة ترجع.':'The file downloads to your phone. Keep it in Drive or anywhere safe. If the phone is lost or browser data is cleared, import it back here and everything returns.',
+'استرجاع من ملف':'Restore from a file',
+'أو الصق JSON هنا للاستيراد':'Or paste the JSON here to import',
+'نص النسخة يظهر هنا بعد «صدّر كنص»':'The backup text appears here after “Export as text”',
+'«النسخة التلقائية» نسخة داخل المتصفح تُحفظ قبل أي استيراد أو مسح، وتنفع لو غلطت على نفس الجهاز فقط.':'The “automatic backup” is a copy kept inside the browser before any import or erase; it only helps on this same device.',
+'صفحات الورد':'Wird pages',
+'مدة المحاضرة في المادة (دقيقة)':'Lecture duration for this subject (minutes)',
+'مدة المحاضرة عندك (دقيقة)':'Your lecture duration (minutes)',
+'المدة دي هي اللي بتتحسب على كل محاضرة في المادة. تقدر تغيّرها بعدين من الإعدادات ← الدراسة ← مدة المحاضرة.':'This duration is used for every lecture in the subject. You can change it later in Settings → Study → Lecture duration.',
+'مدة المحاضرة المحفوظة للمادة':'Saved lecture duration for the subject',
+'التغيير هنا يخص المهمة دي بس.':'Changing it here affects this task only.',
+'بياناتك على جهازك':'Your data is on your device',
+'الحساب والمزامنة السحابية متوقفين في النسخة دي. بياناتك محفوظة في متصفح تليفونك، ومحدش بيشوفها غيرك.':'Accounts and cloud sync are off in this version. Your data stays in your phone browser and no one else sees it.',
+'علشان مفيش نسخة على السحابة، لو مسحت بيانات المتصفح أو ضاع التليفون البيانات بتضيع. فاعمل نسخة احتياطية على جهازك كل فترة.':'There is no cloud copy, so clearing browser data or losing the phone loses everything. Take a backup on your device from time to time.',
+'نسخة احتياطية على جهازي':'Back up to my device',
+'رجوع لليوم':'Back to today',
+'محلي فقط':'Local only',
+'محلي على جهازك':'On your device',
+'بياناتك على الجهاز ده بس ومفيش نسخة على السحابة.':'Your data is on this device only and there is no cloud copy.',
+'اعمل نسخة احتياطية دلوقتي':'Take a backup now',
+'على جهازك فقط، جوّه متصفحك. مفيش حساب ومفيش مزامنة سحابية في النسخة دي، فبياناتك مش بتترفع لأي خادم.':'On your device only, inside your browser. There is no account and no cloud sync in this version, so nothing is uploaded to any server.',
+'معنى كده إن مسح بيانات المتصفح أو ضياع التليفون بيمسح التطبيق. النسخة الاحتياطية هي طوق النجاة: نزّل ملف كل فترة من «النسخ الاحتياطي والبيانات».':'That means clearing browser data or losing the phone wipes the app. The backup is the lifeline: download a file from “Backup & data” regularly.',
+'مدة المحاضرة بين 20 و400 دقيقة':'Lecture duration must be between 20 and 400 minutes',
+'بتُحسب على كل محاضرة في خطتك، وتقدر تغيّرها لكل مادة بعدين.':'Applied to every lecture in your plan; you can change it per subject later.',
+'أين تُحفظ بياناتك؟':'Where is your data stored?'
+});
+EP.push([/^قبل (\d+) يوم$/,'$1 days ago'],[/^يوم على آخر نسخة\. اعمل نسخة جديدة\.$/,'days since your last backup. Take a new one.']);
+I18N.ready=0;

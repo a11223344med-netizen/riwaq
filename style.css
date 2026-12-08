@@ -161,3 +161,9 @@ body.aiopen #aib{display:none}body.aiopen{overflow:hidden}
 
 body.noai #aib{display:none}
 #aib{width:50px;height:50px}
+
+/* إتاحة الوصول: الصفوف اللي بتتفتح بالضغط صارت أزرارًا حقيقية (role/tabindex/Enter/Space) وليها حلقة تركيز واضحة */
+[role=button]{cursor:pointer}
+.t:focus-visible,.pi:focus-visible,[role=button]:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px;border-radius:12px}
+/* التنبيه كان بيغطي كارت الأولوية فوق المهام: نقلناه لأعلى الشاشة وبقى لا يمنع اللمس */
+#to{top:calc(10px + env(safe-area-inset-top,0px));bottom:auto;pointer-events:none;box-shadow:0 10px 26px #0003}
